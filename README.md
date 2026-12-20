@@ -1,16 +1,27 @@
 # Folio
 
-日本語の文章と数式を一緒に書いて、PDFに仕上げるMac用エディタです。
+LuaLaTeX 2026をエンジンに採用してGPT-6.3 Astraに作らせた万能エディタです。
+学生の個人開発ですので細かいバグなどはあるかもしれません。
+また、学生の個人開発なのでApple Developerなんとかに年100USDも払えるわけなく、認証も受けられていません。
+ただ、便利さ・美しさについては、TeXを書ける私が自分で使うために作り上げたソフトウェアなので、自信をもってアップロードしています。
 
-## AIにセットアップを頼む
+## Setup
 
-Macを操作できるAIに、このまま送ってください。
+## 手動
+1. **Macの対応を確認** AIは `sw_vers -productVersion` でOSを確認。15未満なら中止します。`sysctl -n hw.optional.arm64` が 1 ならApple Siliconです。判定できなければ「このMacについて」を確認します。Rosettaでは `uname -m` だけで判断しないでください。
+2. **下の表から対応するZIPをダウンロード** GitHubの「Code → Download ZIP」は配布アプリを含みません。AIは展開前に `shasum -a 256 "ZIPのパス"` で下の値と照合し、不一致なら開かずに中止します。
+3. **Zipを解答、初起動** Zipを解凍したらFolioが出てくるのでダブルクリックしてください。上に書いたとおりAppleの認証を受けていないので初回は警告が表示されます。System Settings → Privacy and Security → 一番下にスクロールしてFilioをOpen Anyway
+4. **ZIPを展開してFolio.appを「アプリケーション」に移す。** 既存のFolio.appがあれば上書きせず、まずその版を確認します。そのうえで落としてきたFolioを入れるならばDownloadからApplications(アプリケーション)に移してください。
+5. **日本語で書いて保存する。** "Something new"を選び適当に入力。Enterで改行を試します。⌘Sで新しい名前の `.folio` として保存します。Enterを続けて2回押すと段落が変わります。
+6. **PDFを確認する。** 「ファイル」→「PDF を書き出し…」で新規PDFを保存し、プレビューで開きます。日本語が2行とも読めれば完了です。既存の原稿は破損の危険性を踏まえてテストに使わないでください。
 
+### With AI
+Macを操作できるAIに下の文このまま送ってください。
 > https://github.com/dmvdt/Folio のREADMEを読んで、このMacに合うFolioをインストールして。日本語のテスト文書を保存し、PDFを開いて文字が読めるところまで確認してね。本人の操作が必要なときだけ、次に押すボタンを教えて。最後にアプリとテスト文書の場所、未確認のことを教えて。
 
-チャットだけのAIなら「一度に一手ずつ案内して」と付け加えてください。
+また、チャットのみのAIなら「一度に一手ずつ案内して」と付け加えて自分の手で操作してください。
 
-## ダウンロード
+# Download
 
 **macOS 15以降** · [Folio 0.1.0 Beta 3](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.3) · ビルド不要
 
@@ -18,10 +29,10 @@ Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| チップが Apple Mシリーズ | [Apple Silicon版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-arm64.zip) |
-| プロセッサが Intel Core など | [Intelテスト版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-x86_64.zip) |
+| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-arm64.zip) |
+| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-x86_64.zip) |
 
-Intel版はRosettaで動作確認済みです。Intel Mac実機では未検証です。
+Intel版はRosettaで動作確認を行なっています。Intel Mac実機では未検証です。
 
 ## Beta 3の主な変更
 
@@ -30,24 +41,17 @@ Intel版はRosettaで動作確認済みです。Intel Mac実機では未検証�
 - 表、PDFの見開きとズーム、セクション移動、TeXの分割書き出しを追加しました。
 - 高度なTikZ・tcolorboxは1ページの図として挿入できます。挿入後の図の内部編集には対応していません。
 
-## Beta 2から更新する場合
+### Beta 2以降から更新する場合
 
-原稿を保存し、**Folio → アップデートを確認… → 更新に進む…** を選びます。表入りの文書は旧版では開けません。更新前の原稿を残してください。
+編集中の原稿を保存し、**Folio → アップデートを確認… → 更新に進む…** を選びます。表入りの文書は旧版では開けません。更新前の原稿を残してください。
 
-## Beta 1から更新する場合
+### Beta 1から更新する場合
 
 原稿を保存してFolioを終了し、今のアプリを別の場所に保管してから、上のZIPを展開し、新しいFolio.appを「アプリケーション」に移します。設定や原稿はそのまま使えます。新しい相互参照や数式マクロを使った文書は旧版で上書きしないでください。
 
 次回からは原稿を保存して **Folio → アップデートを確認…** を選び、新版があれば **更新に進む…** を押します。アプリが配布元の署名を検証します。XMLを手動で取得する必要はありません。
 
-## セットアップ手順（AI・手動共通）
-
-1. **Macを確認する。** AIは `sw_vers -productVersion` でOSを確認。15未満なら中止します。`sysctl -n hw.optional.arm64` が 1 ならApple Siliconです。判定できなければ「このMacについて」を確認します。Rosettaでは `uname -m` だけで判断しないでください。
-2. **上の表からZIPを1つ取得する。** GitHubの「Code → Download ZIP」は配布アプリを含みません。AIは展開前に `shasum -a 256 "ZIPのパス"` で下の値と照合し、不一致なら開かずに中止します。
-3. **ZIPを展開してFolio.appを「アプリケーション」に移す。** 既存のFolio.appがあれば上書きせず、まずその版を確認します。Finderから起動し、初回セットアップを終えてホームに **Something new** が表示されることを確認します。
-4. **日本語で書いて保存する。** **Something new** を選び「今日は晴れです。」と入力。Enterで改行し「明日も晴れるかな。」と続けます。⌘Sで新しい名前の `.folio` として保存します。Enterを続けて2回押すと段落が変わります。
-5. **PDFを確認する。** 「ファイル」→「PDF を書き出し…」で新規PDFを保存し、プレビューで開きます。日本語が2行とも読めれば完了です。既存の原稿はテストに使わないでください。
-
+# よくある問題
 ### 起動時に警告が出たら
 
 このベータ版はAppleのDeveloper ID署名と公証を受けていません。開発元を確認できない場合は、配布元を信頼できると本人が判断した場合に限り、[Appleの案内](https://support.apple.com/ja-jp/102445)に沿って「システム設定」→「プライバシーとセキュリティ」で本人が許可します。破損やマルウェアの警告なら中止してください。AIは保護機能を無効化せず、パスワードをチャットで求めないでください。
