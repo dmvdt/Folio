@@ -44,18 +44,26 @@ SHA-256 `0b55c837779de776e54463469ce2196e1aa157a33326b09cf64cdf8c70db186e`
 
 ## macOS
 
-**macOS 15以降** · [Folio 0.1.0 Beta 3](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.3) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 4](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.4) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-arm64.zip) |
-| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-x86_64.zip) |
+| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.4/Folio-0.1.0-beta.4-macOS-arm64.zip) |
+| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.4/Folio-0.1.0-beta.4-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認を行なっています。Intel Mac実機では未検証です。
 
-## Beta 3の主な変更
+## Beta 4の主な変更
+
+- ホームの余白をクリックするとドットに波紋が広がります。ドラッグや2本指スクロールで移動、ピンチで拡大縮小、ダブルクリックで元の位置に戻せます。
+- 長い原稿を編集するときの段落検索と取り消し履歴を軽くしました。段落の高さが変わらない入力ではページ区切りを維持します。
+- 本文中心の原稿では、再実行が不要なときにプレビューの組版を1回で終えます。PDF書き出しは従来どおりです。
+- 自動保存できないときは **Unsaved Projects** に復旧用コピーを保存します。退避にも失敗した場合はホームへの移動や通常終了を中止します。
+- ホームに戻るとPDFと組版ログを解放し、メモリ不足時には画像キャッシュを解放します。
+
+### Beta 3の主な変更
 
 - 数式で **⌘B** または **B** を押し、次の英数字1文字を太字にできます。複数文字は選択してから押してください。TeX入力では `\mathbf{}` が入ります。
 - 論文のタイトル・著者・日付、段落の配置を「Document」から変更できます。
@@ -93,10 +101,10 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.3-macOS-arm64.zip
+- Folio-0.1.0-beta.4-macOS-arm64.zip
 
-  `c59564151da6958e5dbe908cb0a872845b71cc027a80cf0dec81e7b463779465`
+  `954b4dc3e18078a8a177164217ae5487e172fb1e84a15038b12ea392d7573d24`
 
-- Folio-0.1.0-beta.3-macOS-x86_64.zip
+- Folio-0.1.0-beta.4-macOS-x86_64.zip
 
-  `28f807e264ff3cfe4614a4cf287c9f544efd15a7c3bf799d139f289c3048ce0b`
+  `28d35dec2d7352d1bb4465764e35c1fdfcd9b7a85fc70e05755be929d86812c8`
