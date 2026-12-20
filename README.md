@@ -32,6 +32,18 @@ Macを操作できるAIに下の文このまま送ってください。
 
 # Download
 
+## Windows 11 x64 · 開発プレビュー 1
+
+[Windows版 ZIP をダウンロード](https://github.com/dmvdt/Folio/releases/download/windows-preview-1/Folio-Windows-x64-Preview.zip) · [動作要件と制限](https://github.com/dmvdt/Folio/releases/tag/windows-preview-1)
+
+**未署名・Windows実機での起動は未確認です。** ZIPを展開し、WebView2Loader.dll と Folio.exe を同じフォルダーに置いてください。WebView2 Runtime が必要です。PDF出力には日本語対応の TeX Live が必要です。
+
+保存は別名保存のみで、自動保存・復旧は未対応です。画像や表を含む原稿はまだ開けません。まず空の文書でお試しください。
+
+SHA-256 `0b55c837779de776e54463469ce2196e1aa157a33326b09cf64cdf8c70db186e`
+
+## macOS
+
 **macOS 15以降** · [Folio 0.1.0 Beta 3](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.3) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
