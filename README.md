@@ -12,16 +12,27 @@ Macを操作できるAIに、このまま送ってください。
 
 ## ダウンロード
 
-**macOS 15以降** · [Folio 0.1.0 Beta 2](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.2) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 3](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.3) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| チップが Apple Mシリーズ | [Apple Silicon版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.2/Folio-0.1.0-beta.2-macOS-arm64.zip) |
-| プロセッサが Intel Core など | [Intelテスト版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.2/Folio-0.1.0-beta.2-macOS-x86_64.zip) |
+| チップが Apple Mシリーズ | [Apple Silicon版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-arm64.zip) |
+| プロセッサが Intel Core など | [Intelテスト版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.3/Folio-0.1.0-beta.3-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認済みです。Intel Mac実機では未検証です。
+
+## Beta 3の主な変更
+
+- 数式で **⌘B** または **B** を押し、次の英数字1文字を太字にできます。複数文字は選択してから押してください。TeX入力では `\mathbf{}` が入ります。
+- 論文のタイトル・著者・日付、段落の配置を「Document」から変更できます。
+- 表、PDFの見開きとズーム、セクション移動、TeXの分割書き出しを追加しました。
+- 高度なTikZ・tcolorboxは1ページの図として挿入できます。挿入後の図の内部編集には対応していません。
+
+## Beta 2から更新する場合
+
+原稿を保存し、**Folio → アップデートを確認… → 更新に進む…** を選びます。表入りの文書は旧版では開けません。更新前の原稿を残してください。
 
 ## Beta 1から更新する場合
 
@@ -57,9 +68,10 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.2-macOS-arm64.zip
+- Folio-0.1.0-beta.3-macOS-arm64.zip
 
-  `fc92548ad6e20e42601a6daedb5f2fd6694037ea35386601a0b9821c687c69f1`
-- Folio-0.1.0-beta.2-macOS-x86_64.zip
+  `c59564151da6958e5dbe908cb0a872845b71cc027a80cf0dec81e7b463779465`
 
-  `cce540356ed7cacb8afad5b030686d22d250a12ee95f91552b66a6c3b3772fa3`
+- Folio-0.1.0-beta.3-macOS-x86_64.zip
+
+  `28f807e264ff3cfe4614a4cf287c9f544efd15a7c3bf799d139f289c3048ce0b`
