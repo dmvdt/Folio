@@ -44,18 +44,23 @@ SHA-256 `0b55c837779de776e54463469ce2196e1aa157a33326b09cf64cdf8c70db186e`
 
 ## macOS
 
-**macOS 15以降** · [Folio 0.1.0 Beta 4](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.4) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 5](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.5) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.4/Folio-0.1.0-beta.4-macOS-arm64.zip) |
-| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.4/Folio-0.1.0-beta.4-macOS-x86_64.zip) |
+| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.5/Folio-0.1.0-beta.5-macOS-arm64.zip) |
+| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.5/Folio-0.1.0-beta.5-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認を行なっています。Intel Mac実機では未検証です。
 
-## Beta 4の主な変更
+## Beta 5の主な変更
+
+- アプリ内更新で「更新に進む…」を選んだとき、案内シートを閉じてから更新ウインドウを開くようにしました。原稿の保存を確認してから更新を開始し、更新中の編集を抑止します。
+- 更新中に「更新ウインドウを表示」「Folio を終了」を選べます。更新を取り消した場合は現在の版をそのまま使えます。
+
+### Beta 4の主な変更
 
 - ホームの余白をクリックするとドットに波紋が広がります。ドラッグや2本指スクロールで移動、ピンチで拡大縮小、ダブルクリックで元の位置に戻せます。
 - 長い原稿を編集するときの段落検索と取り消し履歴を軽くしました。段落の高さが変わらない入力ではページ区切りを維持します。
@@ -73,6 +78,8 @@ Intel版はRosettaで動作確認を行なっています。Intel Mac実機で�
 ### Beta 2以降から更新する場合
 
 編集中の原稿を保存し、**Folio → アップデートを確認… → 更新に進む…** を選びます。表入りの文書は旧版では開けません。更新前の原稿を残してください。
+
+Beta 4以前から更新して「更新ウインドウで操作を続けてください」の案内だけが残る場合は、**ヘルプ → 操作のヒント** を開いて **閉じる** を押し、原稿が保存済みであることを確認してから **⌘Q** で通常終了します。自動再起動した Folio で **アップデートを確認…** を開いてください。
 
 ### Beta 1から更新する場合
 
@@ -101,10 +108,10 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.4-macOS-arm64.zip
+- Folio-0.1.0-beta.5-macOS-arm64.zip
 
-  `954b4dc3e18078a8a177164217ae5487e172fb1e84a15038b12ea392d7573d24`
+  `5229a66ea2254058846d2181cdf12e1bda03210bc5140edaf0060f1b2903141a`
 
-- Folio-0.1.0-beta.4-macOS-x86_64.zip
+- Folio-0.1.0-beta.5-macOS-x86_64.zip
 
-  `28d35dec2d7352d1bb4465764e35c1fdfcd9b7a85fc70e05755be929d86812c8`
+  `dca8844d9e9c55f4153bdca3c2619ffbf9e3061c2594f261b77225d7358f6f28`
