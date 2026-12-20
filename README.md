@@ -12,22 +12,28 @@ Macを操作できるAIに、このまま送ってください。
 
 ## ダウンロード
 
-**macOS 15以降** · [Folio 0.1.0 Beta 1](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.1) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 2](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.2) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| チップが Apple Mシリーズ | [Apple Silicon版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.1/Folio-0.1.0-beta.1-macOS-arm64.zip) |
-| プロセッサが Intel Core など | [Intelテスト版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.1/Folio-0.1.0-Intel-test.zip) |
+| チップが Apple Mシリーズ | [Apple Silicon版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.2/Folio-0.1.0-beta.2-macOS-arm64.zip) |
+| プロセッサが Intel Core など | [Intelテスト版 ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.2/Folio-0.1.0-beta.2-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認済みです。Intel Mac実機では未検証です。
+
+## Beta 1から更新する場合
+
+原稿を保存してFolioを終了し、今のアプリを別の場所に保管してから、上のZIPを展開し、新しいFolio.appを「アプリケーション」に移します。設定や原稿はそのまま使えます。新しい相互参照や数式マクロを使った文書は旧版で上書きしないでください。
+
+次回からは原稿を保存して **Folio → アップデートを確認…** を選び、新版があれば **更新に進む…** を押します。アプリが配布元の署名を検証します。XMLを手動で取得する必要はありません。
 
 ## セットアップ手順（AI・手動共通）
 
 1. **Macを確認する。** AIは `sw_vers -productVersion` でOSを確認。15未満なら中止します。`sysctl -n hw.optional.arm64` が 1 ならApple Siliconです。判定できなければ「このMacについて」を確認します。Rosettaでは `uname -m` だけで判断しないでください。
 2. **上の表からZIPを1つ取得する。** GitHubの「Code → Download ZIP」は配布アプリを含みません。AIは展開前に `shasum -a 256 "ZIPのパス"` で下の値と照合し、不一致なら開かずに中止します。
-3. **ZIPを展開してFolio.appを「アプリケーション」に移す。** 既存のFolio.appがあれば上書きせず、まずその版を確認します。Finderから起動し、ホームに **Something new** が表示されることを確認します。
+3. **ZIPを展開してFolio.appを「アプリケーション」に移す。** 既存のFolio.appがあれば上書きせず、まずその版を確認します。Finderから起動し、初回セットアップを終えてホームに **Something new** が表示されることを確認します。
 4. **日本語で書いて保存する。** **Something new** を選び「今日は晴れです。」と入力。Enterで改行し「明日も晴れるかな。」と続けます。⌘Sで新しい名前の `.folio` として保存します。Enterを続けて2回押すと段落が変わります。
 5. **PDFを確認する。** 「ファイル」→「PDF を書き出し…」で新規PDFを保存し、プレビューで開きます。日本語が2行とも読めれば完了です。既存の原稿はテストに使わないでください。
 
@@ -51,9 +57,9 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.1-macOS-arm64.zip
+- Folio-0.1.0-beta.2-macOS-arm64.zip
 
-  `ec3c5fb3b7217f591e21b4c5b1d9d416bf272821d012d34fe7a7a4c8e2d8c892`
-- Folio-0.1.0-Intel-test.zip
+  `fc92548ad6e20e42601a6daedb5f2fd6694037ea35386601a0b9821c687c69f1`
+- Folio-0.1.0-beta.2-macOS-x86_64.zip
 
-  `3bd2ff93da8649af84518957b2dfbbeb2a22a8030ab0368e1a4fe7e95974b2de`
+  `cce540356ed7cacb8afad5b030686d22d250a12ee95f91552b66a6c3b3772fa3`
