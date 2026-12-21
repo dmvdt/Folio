@@ -12,14 +12,14 @@ LuaLaTeX 2026をエンジンに採用してGPT-6.3 Astraに作らせた万能エ
 私にとって、わかりやすくGUIで見れる形になっている上で、Vimのようにキーボードで自由自在に動き回り、数式を綺麗に埋め込み、TeXを使って美しいアウトプットを得ることができるエディタが理想でした。
 もちろん、アウトプットが美しいのならインプット画面も美しくあるべきです。
 元々作りたかったのですが、そこまでの技術力はなく、いつか大学生になったら作ろう...くらいの心構えでいました。
-ところが、気づいたらAIでみんな誰でもCodingができるぞ！という時代になっていて、それなら俺が作ってやろう！と思いFilioの制作に取り掛かりました。
+ところが、気づいたらAIでみんな誰でもCodingができるぞ！という時代になっていて、それなら俺が作ってやろう！と思いFolioの制作に取り掛かりました。
 
 ## Setup
 
 ## 手動
 1. **Macの対応を確認** | AIは `sw_vers -productVersion` でOSを確認。15未満なら中止します。`sysctl -n hw.optional.arm64` が 1 ならApple Siliconです。判定できなければ「このMacについて」を確認します。Rosettaでは `uname -m` だけで判断しないでください。
 2. **下の表から対応するZIPをダウンロード** | GitHubの「Code → Download ZIP」は配布アプリを含みません。AIは展開前に `shasum -a 256 "ZIPのパス"` で下の値と照合し、不一致なら開かずに中止します。
-3. **Zipを解答、初起動** | Zipを解凍したらFolioが出てくるのでダブルクリックしてください。上に書いたとおりAppleの認証を受けていないので初回は警告が表示されます。System Settings → Privacy and Security → 一番下にスクロールしてFilioをOpen Anyway
+3. **ZIPを解凍、初起動** | Zipを解凍したらFolioが出てくるのでダブルクリックしてください。上に書いたとおりAppleの認証を受けていないので初回は警告が表示されます。System Settings → Privacy and Security → 一番下にスクロールしてFolioをOpen Anyway
 4. **Applicationへ** | 既存のFolio.appがあれば上書きせず、まずその版を確認します。そのうえで落としてきたFolioを入れるならばDownloadからApplications(アプリケーション)に移してください。
 5. **ついにテスト！** | "Something new"を選び適当に入力。Enterで改行を試します。⌘Sで新しい名前の `.folio` として保存します。Enterを続けて2回押すと段落が変わります。
 6. **結果の確認** |「ファイル」→「PDF を書き出し…」で新規PDFを保存し、プレビューで開きます。日本語が2行とも読めれば完了です。既存の原稿は破損の危険性を踏まえてテストに使わないでください。
@@ -44,18 +44,29 @@ SHA-256 `0b55c837779de776e54463469ce2196e1aa157a33326b09cf64cdf8c70db186e`
 
 ## macOS
 
-**macOS 15以降** · [Folio 0.1.0 Beta 5](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.5) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 7](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.7) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.5/Folio-0.1.0-beta.5-macOS-arm64.zip) |
-| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.5/Folio-0.1.0-beta.5-macOS-x86_64.zip) |
+| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.7/Folio-0.1.0-beta.7-macOS-arm64.zip) |
+| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.7/Folio-0.1.0-beta.7-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認を行なっています。Intel Mac実機では未検証です。
 
-## Beta 5の主な変更
+## Beta 7の主な変更
+
+- 本文の文字サイズを6〜200ptで調整できます。サイズ表示をクリックして、矢印キーで選び、Enterで確定できます。
+- 「＋ → 関数グラフ」で最大4本の関数を重ねられます。`sin(x)` や `2*x` などと入力してください。図をクリックすると式、色、線幅、表示範囲を再編集できます。
+- NORMALモードで表やグラフに j / k で移動し、i または Enter で編集、dd で削除、u で取り消しができます。
+- 定理・補題の共有採番、横並び、段組み、傍注、名前付きの分割原稿に対応しました。
+- 参考文献・相互参照、ヘッダーとフッター、選択範囲の文字数・単語数を追加しました。
+- 校正・内容チェックとPreambleの設定案を、必要なときにAIに依頼できます。外部サービスに送る内容は実行前に確認してください。
+
+**更新前に原稿のコピーを残してください。** 新しい機能を使った文書を旧版で上書きすると、編集用の設定が失われることがあります。グラフは数値計算で描くため、不連続点や急な変化を正確に表示できない場合があります。
+
+### Beta 5の主な変更
 
 - アプリ内更新で「更新に進む…」を選んだとき、案内シートを閉じてから更新ウインドウを開くようにしました。原稿の保存を確認してから更新を開始し、更新中の編集を抑止します。
 - 更新中に「更新ウインドウを表示」「Folio を終了」を選べます。更新を取り消した場合は現在の版をそのまま使えます。
@@ -108,10 +119,10 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.5-macOS-arm64.zip
+- Folio-0.1.0-beta.7-macOS-arm64.zip
 
-  `5229a66ea2254058846d2181cdf12e1bda03210bc5140edaf0060f1b2903141a`
+  `0038c555a754a172138f92866e0577ddd9c4cc963636e17d3cf680d8df46d5a5`
 
-- Folio-0.1.0-beta.5-macOS-x86_64.zip
+- Folio-0.1.0-beta.7-macOS-x86_64.zip
 
-  `dca8844d9e9c55f4153bdca3c2619ffbf9e3061c2594f261b77225d7358f6f28`
+  `773893465a41068d4a9a445f9b6e131abffb05660c31b9973bc95b3375147032`
