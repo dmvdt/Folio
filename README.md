@@ -44,18 +44,25 @@ SHA-256 `0b55c837779de776e54463469ce2196e1aa157a33326b09cf64cdf8c70db186e`
 
 ## macOS
 
-**macOS 15以降** · [Folio 0.1.0 Beta 7](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.7) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 8](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.8) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.7/Folio-0.1.0-beta.7-macOS-arm64.zip) |
-| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.7/Folio-0.1.0-beta.7-macOS-x86_64.zip) |
+| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.8/Folio-0.1.0-beta.8-macOS-arm64.zip) |
+| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.8/Folio-0.1.0-beta.8-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認を行なっています。Intel Mac実機では未検証です。
 
-## Beta 7の主な変更
+## Beta 8の主な変更
+
+- TeX入力で約2,500のUnicode・AMS数学記号、複雑な行列・配列・複数行の数式、mathtools / cancel などの記法に対応。KaTeXが表示できない式でもLuaLaTeXで検証し、TeX入力を保持します。
+- 設定の **Color Profile** から、DarkBlue、Latin Modern、VT323、インストール済みのNerd Fontsなどを選択できます。
+- ドット、カーソルの光、波紋の色を別々に設定。波の広がりや速度、カーソルの影響範囲も調整できます。
+- 文字入力・改行・クリックで小・中・大の波紋を追加しました。
+
+### Beta 7の主な変更
 
 - 本文の文字サイズを6〜200ptで調整できます。サイズ表示をクリックして、矢印キーで選び、Enterで確定できます。
 - 「＋ → 関数グラフ」で最大4本の関数を重ねられます。`sin(x)` や `2*x` などと入力してください。図をクリックすると式、色、線幅、表示範囲を再編集できます。
@@ -119,10 +126,10 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.7-macOS-arm64.zip
+- Folio-0.1.0-beta.8-macOS-arm64.zip
 
-  `0038c555a754a172138f92866e0577ddd9c4cc963636e17d3cf680d8df46d5a5`
+  `f85e9ec009a9604834842f4d26b12f3e8edc3307771d4a739ff2837f4f0f1f7b`
 
-- Folio-0.1.0-beta.7-macOS-x86_64.zip
+- Folio-0.1.0-beta.8-macOS-x86_64.zip
 
-  `773893465a41068d4a9a445f9b6e131abffb05660c31b9973bc95b3375147032`
+  `8ad66b36afc2da4818ca27777f9e4a0d6426b8225b42247eed748d42499c9653`
