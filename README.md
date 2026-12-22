@@ -1,3 +1,5 @@
+**[Folio 公式配布ページ / Download](https://dmvdt.github.io/Folio/)**
+
 # What's Folio?
 
 LuaLaTeX 2026をエンジンに採用してGPT-6.3 Astraに作らせた万能エディタ

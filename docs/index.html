@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Folio — LuaLaTeXの美しい組版を、直感的なデスクトップエディタで。macOS・Windows プレビューのダウンロード。">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Folio — What would you write about?</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="paper-dots" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Folio Home">
+      <img src="assets/icon.png" alt="" width="32" height="32">
+      <span>Folio</span>
+    </a>
+    <nav aria-label="サイト内ナビゲーション">
+      <a href="#workspace">Overview</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/dmvdt/Folio">GitHub ↗</a>
+    </nav>
+    <details class="appearance">
+      <summary aria-label="外観の設定"><span aria-hidden="true">◐</span> <span class="appearance-label">Appearance</span></summary>
+      <div class="appearance-popover">
+        <fieldset>
+          <legend>Appearance</legend>
+          <div class="theme-options">
+            <button data-theme-option="light"><span class="swatch light"></span>Light</button>
+            <button data-theme-option="dim"><span class="swatch dim"></span>Dim</button>
+            <button data-theme-option="dark"><span class="swatch dark"></span>Dark</button>
+            <button data-theme-option="blue"><span class="swatch blue"></span>DarkBlue</button>
+          </div>
+        </fieldset>
+        <label class="toggle"><input type="checkbox" id="dot-toggle" checked> Dot paper</label>
+        <label class="color-label">Wave color <input id="wave-color" type="color" value="#4285ec"></label>
+        <button id="reset-paper" class="text-button">Reset paper position</button>
+      </div>
+    </details>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="home-sheet">
+        <h1 id="hero-title">
+          <button class="word" data-topic="what">What</button>
+          <button class="word" data-topic="would">would</button>
+          <button class="word" data-topic="you">you</button>
+          <button class="word" data-topic="write">write</button>
+          <button class="word" data-topic="about">about</button><button class="word question" data-topic="question" aria-label="Question mark">?</button>
+        </h1>
+        <button class="paper-rule" id="paper-rule" aria-label="ドット背景を切り替える" title="Toggle dot paper"></button>
+        <ul class="home-actions">
+          <li><a href="#download"><span aria-hidden="true">–</span> Download Folio</a></li>
+          <li><a href="#workspace"><span aria-hidden="true">–</span> Explore the workspace</a></li>
+          <li><a href="#setup"><span aria-hidden="true">–</span> Get started</a></li>
+          <li><a href="#updates"><span aria-hidden="true">–</span> What’s new</a></li>
+        </ul>
+        <p class="home-caption">書くことに集中する。LuaLaTeX の組版を、手の届くところに。</p>
+      </div>
+      <a class="hero-release" href="#download"><span id="home-release">macOS · Beta 8</span><span aria-hidden="true">↗</span></a>
+      <aside class="topic-panel" id="topic-panel" popover="auto" aria-live="polite">
+        <button class="close-topic" aria-label="閉じる">×</button>
+        <h2 id="topic-title"></h2>
+        <p id="topic-text"></p>
+        <a id="topic-link" hidden></a>
+      </aside>
+    </section>
+
+    <section class="section workspace" id="workspace" aria-labelledby="workspace-title">
+      <div class="section-intro">
+        <p class="eyebrow">The workspace</p>
+        <h2 id="workspace-title">Think on paper.</h2>
+        <p>数式を入力し、グラフを描き、原稿にデザインを与える。編集画面からLuaLaTeXで組版するまで、ひとつのアプリで。</p>
+      </div>
+      <div class="workspace-window">
+        <div class="window-bar">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span id="sample-file">高度な数式.folio</span>
+          <span class="window-meta">PDF Preview</span>
+        </div>
+        <div class="sample-layout">
+          <div class="sample-controls">
+            <div class="sample-tabs" role="tablist" aria-label="作品の例">
+              <button id="tab-math" role="tab" aria-selected="true" aria-controls="sample-panel" data-sample="math">数式 <span>↗</span></button>
+              <button id="tab-graph" role="tab" aria-selected="false" aria-controls="sample-panel" data-sample="graph" tabindex="-1">グラフ <span>↗</span></button>
+              <button id="tab-layout" role="tab" aria-selected="false" aria-controls="sample-panel" data-sample="layout" tabindex="-1">組版 <span>↗</span></button>
+            </div>
+            <div id="sample-panel" role="tabpanel" aria-labelledby="tab-math">
+              <h3 id="sample-heading">Mathematics, beautifully.</h3>
+              <p id="sample-description">ビジュアル入力とTeXの数式入力を切り替え、連立方程式・行列・分数などを組版。</p>
+              <div id="math-example" class="math-example" aria-label="行列と総和の例">
+                <label>TeX <input value="\sum_{i=1}^{n} a_i" readonly></label>
+                <div class="formula"><span>𝒮(x) = </span><span class="sum"><sup>n</sup>∑<sub>i = 1</sub></span><span> a<sub>i</sub></span></div>
+              </div>
+              <div id="graph-example" class="graph-example" hidden>
+                <div class="graph-functions"><span class="function-blue">sin(x)</span><span class="function-orange">cos(x + φ)</span></div>
+                <canvas id="graph-plot" width="520" height="300" role="img" aria-label="正弦関数と、位相を変えられる余弦関数"></canvas>
+                <label for="phase">位相 φ <output id="phase-value">0.00</output></label>
+                <input type="range" id="phase" min="-3.14" max="3.14" step="0.01" value="0">
+                <p class="demo-note">ブラウザで試せるグラフのデモ</p>
+              </div>
+              <div id="layout-example" class="layout-example" hidden>
+                <div class="mini-note"><strong>定義 1.1　等差数列</strong><br>隣り合う項の差が一定である数列。</div>
+                <div class="mini-theorem"><strong>定理　初項から第 n 項までの和</strong><div class="formula">S<sub>n</sub> = <span class="fraction"><span>n(a₁ + aₙ)</span><span>2</span></span></div></div>
+              </div>
+            </div>
+            <p class="sample-note">右側はFolioで生成した実際のPDF。</p>
+          </div>
+          <div class="sample-stage">
+            <figure class="preview-paper"><img id="sample-image" src="assets/math.png" alt="Folioで組版した高度な数式のPDF" width="602" height="850" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+      <div class="feature-lines">
+        <div><h3>Write.</h3><p>日本語IME、改行、数式のインライン入力。手を止めずに執筆。</p></div>
+        <div><h3>Arrange.</h3><p>枠・表・段組み・相互参照。文書の構造と見た目を自由に。</p></div>
+        <div><h3>Typeset.</h3><p>LuaLaTeX のPDFプレビューとTeX書き出し。AI連携も必要なときだけ。</p></div>
+      </div>
+      <p class="sample-note">紹介している機能はmacOS版のものです。Windows版の対応状況は下の配布情報をご確認ください。</p>
+    </section>
+
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="section-intro">
+        <p class="eyebrow">Download</p>
+        <h2 id="download-title">Your new writing desk.</h2>
+        <p>無料でダウンロードできます。登録は不要です。</p>
+      </div>
+      <div class="platform-group">
+        <div class="platform-heading"><h3>macOS</h3><span><span id="mac-version">Beta 8</span> · macOS 15+</span></div>
+        <div class="download-row" data-platform-row="arm64">
+          <div><h4>Apple Silicon</h4><p>Mシリーズ</p></div><span class="file-size" id="size-arm64">4.8 MB</span>
+          <a class="download-link" id="dl-arm64" href="https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.8/Folio-0.1.0-beta.8-macOS-arm64.zip">Download <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="download-row" data-platform-row="x86_64">
+          <div><h4>Intel</h4><p>Intel Coreシリーズ</p></div><span class="file-size" id="size-x86_64">5.0 MB</span>
+          <a class="download-link" id="dl-x86_64" href="https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.8/Folio-0.1.0-beta.8-macOS-x86_64.zip">Download <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="release-note">Macの「このMacについて」からチップを確認してください。Intel版はRosettaで検証済みです。</p>
+        <details class="checksums">
+          <summary>SHA-256 を確認</summary>
+          <p>Apple Silicon <code id="sha-arm64">f85e9ec009a9604834842f4d26b12f3e8edc3307771d4a739ff2837f4f0f1f7b</code><button class="copy" data-copy="sha-arm64">コピー</button></p>
+          <p>Intel <code id="sha-x86_64">8ad66b36afc2da4818ca27777f9e4a0d6426b8225b42247eed748d42499c9653</code><button class="copy" data-copy="sha-x86_64">コピー</button></p>
+        </details>
+      </div>
+
+      <div class="platform-group windows">
+        <div class="platform-heading"><h3>Windows</h3><span id="win-version">Preview 1 · Windows 11 x64</span></div>
+        <div class="download-row" data-platform-row="windows">
+          <div><h4>x64</h4><p>開発プレビュー</p></div><span class="file-size" id="size-windows">6.1 MB</span>
+          <a class="download-link" id="dl-windows" href="https://github.com/dmvdt/Folio/releases/download/windows-preview-1/Folio-Windows-x64-Preview.zip">Download <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="release-note">Windows版は実機の起動未確認です。WebView2 Runtimeが必要です。対応機能・制限は<a id="win-notes" href="https://github.com/dmvdt/Folio/releases/tag/windows-preview-1">リリースノート</a>をご覧ください。</p>
+        <details class="checksums"><summary>SHA-256 を確認</summary><p><code id="sha-windows">0b55c837779de776e54463469ce2196e1aa157a33326b09cf64cdf8c70db186e</code><button class="copy" data-copy="sha-windows">コピー</button></p></details>
+      </div>
+      <div class="download-foot"><a href="https://github.com/dmvdt/Folio/releases">すべてのリリース ↗</a><span role="status" id="release-status"></span></div>
+    </section>
+
+    <section class="section setup" id="setup" aria-labelledby="setup-title">
+      <div class="section-intro">
+        <p class="eyebrow">Getting started</p>
+        <h2 id="setup-title">From download to document.</h2>
+      </div>
+      <ol class="setup-list">
+        <li><h3>Download &amp; open.</h3><p>自分のOS・CPUに対応したZIPを展開します。MacではFolio.appをアプリケーションフォルダへ。WindowsではFolio.exeとWebView2Loader.dllを同じフォルダに置きます。</p></li>
+        <li><h3>Something new.</h3><p>ホームから新規文書を開き、文章を書いて保存します。Mac版の初回起動やTeX環境の準備は<a href="https://github.com/dmvdt/Folio#setup">セットアップガイド</a>を参照してください。</p></li>
+        <li><h3>Export a PDF.</h3><p>日本語対応のLuaLaTeXでPDFに書き出します。最初は短いテスト原稿で操作を確認してください。</p></li>
+      </ol>
+      <div class="ai-install">
+        <div><h3>With AI</h3><p>Macを操作できるAIにセットアップを頼めます。</p></div>
+        <button class="text-button" data-copy="ai-prompt">指示文をコピー ↗</button>
+        <p id="ai-prompt" class="ai-prompt">https://github.com/dmvdt/Folio のREADMEを読んで、このMacに合うFolioをインストールして。日本語のテスト文書を保存し、PDFを開いて文字が読めるところまで確認してね。本人の操作が必要なときだけ次に押すボタンを教えて。最後にアプリとテスト文書の場所、未確認のことを教えて。</p>
+      </div>
+      <p class="release-note">ベータ版はAppleのDeveloper ID署名・公証がありません。初回の警告については<a href="https://github.com/dmvdt/Folio#起動時に警告が出たら">READMEの案内</a>を確認してください。PDF出力には日本語対応のTeX Liveが必要です。</p>
+    </section>
+
+    <section class="section updates" id="updates" aria-labelledby="updates-title">
+      <div class="section-intro">
+        <p class="eyebrow">Release notes</p><h2 id="updates-title">A little better, every version.</h2>
+      </div>
+      <article class="release-entry"><div><h3>Beta 8</h3><a href="https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.8">Release ↗</a></div><ul><li>高度な数式入力と約2,500の数学記号</li><li>Color Profile、DarkBlue、Latin Modern・Nerd Fonts</li><li>入力・改行・クリックに反応するドットの波紋</li></ul></article>
+      <article class="release-entry"><div><h3>Beta 7</h3><a href="https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.7">Release ↗</a></div><ul><li>関数グラフ、表のNORMAL操作</li><li>組版、参考文献・相互参照、段組み</li><li>AIによる校正・内容チェックとPreambleの編集案</li></ul></article>
+      <a class="more-link" href="https://github.com/dmvdt/Folio/releases">リリース履歴をすべて見る ↗</a>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><img src="assets/icon.png" alt="" width="28" height="28"><span>Folio</span></a><p>Finally, a writing app you can trust.</p><a href="https://github.com/dmvdt/Folio">GitHub ↗</a></footer>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
