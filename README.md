@@ -17,16 +17,22 @@ LuaLaTeX 2026をエンジンに採用してGPT-6.3 Astraに作らせた万能エ
 
 ## macOS
 
-**macOS 15以降** · [Folio 0.1.0 Beta 8](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.8) · ビルド不要
+**macOS 15以降** · [Folio 0.1.0 Beta 9](https://github.com/dmvdt/Folio/releases/tag/v0.1.0-beta.9) · ビルド不要
 
 Appleメニュー →「このMacについて」で確認できます。
 
 | 表示 | ダウンロード |
 | --- | --- |
-| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.8/Folio-0.1.0-beta.8-macOS-arm64.zip) |
-| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.8/Folio-0.1.0-beta.8-macOS-x86_64.zip) |
+| Apple M series | [Apple Silicon ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.9/Folio-0.1.0-beta.9-macOS-arm64.zip) |
+| Intel Core series | [Intel ver ZIP](https://github.com/dmvdt/Folio/releases/download/v0.1.0-beta.9/Folio-0.1.0-beta.9-macOS-x86_64.zip) |
 
 Intel版はRosettaで動作確認を行なっています。Intel Mac実機では未検証です。
+
+## Beta 9の主な変更
+
+- 時間微分の1点・2点、全微分 d、偏微分 ∂、大文字 Δ の入力を改善。
+- 独立数式の分数を大きく表示し、cases・dcases・aligned などの数式環境と行追加を強化。
+- 関数グラフの幅と配置を編集画面で変更可能。
 
 ## Beta 8の主な変更
 
@@ -109,13 +115,13 @@ PDFの組版には日本語対応のLuaLaTeXが必要です。すでに使える
 
 ### ZIPのSHA-256
 
-- Folio-0.1.0-beta.8-macOS-arm64.zip
+- Folio-0.1.0-beta.9-macOS-arm64.zip
 
-  `f85e9ec009a9604834842f4d26b12f3e8edc3307771d4a739ff2837f4f0f1f7b`
+  `ca3f0c0099c2a44b5d02b7dea814767656da7ad2a2235be6771081d6d276fd51`
 
-- Folio-0.1.0-beta.8-macOS-x86_64.zip
+- Folio-0.1.0-beta.9-macOS-x86_64.zip
 
-  `8ad66b36afc2da4818ca27777f9e4a0d6426b8225b42247eed748d42499c9653`
+  `f937d73daf702072079b48511abe1bf5b5bdcd5a84eac7aea5f9b80f80bbabc4`
 
   
 # 散文
